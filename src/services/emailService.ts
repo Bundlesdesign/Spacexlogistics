@@ -17,9 +17,9 @@ export const sendFulfillmentNotification = async (data: FulfillmentFormData, man
       user_email: data.email,
       agent_name: data.agentName || 'None',
       manifest_id: manifestId,
-      // Keeping other fields in case the template has them
+      car_type: data.selectedModel,
+      // Keeping other fields just in case
       phone: data.phone,
-      model: data.selectedModel,
       address: `${data.address}, ${data.city}, ${data.zipCode}`,
       port: data.airport,
       occupation: data.occupation,
