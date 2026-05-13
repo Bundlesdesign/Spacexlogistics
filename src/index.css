@@ -1,1 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-tesla-red: #E81922;
+  --color-space-black: #050505;
+  --color-starship-grey: #1A1C1E;
+  --color-slate-grey: #2C2F33;
+}
+
+@layer base {
+  body {
+    @apply bg-space-black text-white font-sans antialiased selection:bg-tesla-red/30 selection:text-white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight text-white;
+  }
+}
+
+.tesla-button {
+  @apply relative overflow-hidden bg-tesla-red text-white font-display font-semibold py-4 px-8 rounded-sm transition-all duration-300 hover:brightness-110 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.glass-card {
+  @apply bg-starship-grey/40 backdrop-blur-md border border-white/10 rounded-sm;
+}
+
+.input-field {
+  @apply bg-white/5 border border-white/10 rounded-sm p-3 focus:outline-none focus:border-tesla-red/50 transition-colors w-full text-white placeholder:text-white/30;
+}
+
+.label-text {
+  @apply text-xs uppercase tracking-widest font-semibold text-white/50 mb-1 block;
+}
